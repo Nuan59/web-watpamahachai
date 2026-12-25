@@ -70,3 +70,9 @@
 - [x] สิทธิ์ส่วนใหม่ `library`, `monks` (อาสาสมัครเพิ่ม/แก้ห้องสมุดได้)
 - หลักฐาน: tsc/eslint ผ่าน, vitest 89/89, build ผ่าน, sweep 130/130
 - หมายเหตุการทดสอบ: Playwright เปิดไฟล์จาก path ภาษาไทยไม่ได้ จึงส่งไฟล์ชื่อไทยจากหน่วยความจำแทน (ในเบราว์เซอร์จริงเลือกไฟล์ชื่อไทยได้ปกติ)
+
+## ขึ้น Railway (25 ธ.ค. 2569)
+- [x] โปรเจกต์ Railway "affectionate-unity" → service `web-watpamahachai` ดึงจาก branch `claude/quirky-bell-f249rx` (push แล้วขึ้นเอง)
+- [x] Volume `wat-data` ที่ `/data` เก็บฐานข้อมูล (`/data/wat.db`) และไฟล์อัปโหลด (`/data/uploads`) ไม่หายเมื่อ deploy ใหม่
+- [x] Start command `npm run start:prod` (`scripts/prod-start.mjs`): อัปเดตฐานข้อมูล ใส่ข้อมูลตั้งต้นเฉพาะครั้งแรก — ทดสอบในเครื่อง: รอบสองไม่ใส่ซ้ำ
+- [x] ลิงก์ https://web-watpamahachai-production.up.railway.app — ตรวจแล้ว: ทุกหน้าหลักตอบ 200, sitemap/robots ใช้โดเมนนี้, เข้าสู่ระบบหลังบ้านได้ (คุกกี้ secure ผ่าน HTTPS), หน้าแรกมีสไลด์ ๓ ภาพ
