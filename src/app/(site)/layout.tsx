@@ -51,7 +51,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <DesktopNav items={nav} />
             </nav>
             <div className="ml-auto lg:hidden">
-              <MobileNav items={nav} footer={<>{s.address}<br />โทร {s.phone}</>} />
+              <MobileNav items={nav} phone={s.phone} facebook={s.facebook} address={s.address} textSize={<TextSize tone="light" />} />
             </div>
           </div>
         </header>

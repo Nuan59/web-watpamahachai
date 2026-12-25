@@ -59,6 +59,9 @@ try {
     await page.click('button[aria-controls="mobile-menu"]');
     const box = await page.locator("#mobile-menu").boundingBox();
     ok("phone menu covers the screen", box && box.height >= 800 && box.width >= 389, JSON.stringify(box));
+    await page.click('#mobile-menu button[aria-label="แสดงเมนูย่อย กิจกรรม"]');
+    ok("phone menu opens a section's sub-menu", (await page.locator('#mobile-menu a[href="/gallery"]').count()) === 1);
+    await page.screenshot({ path: "e2e/out/phone-menu-390.png" });
     await page.click('#mobile-menu a[href="/events"]');
     await page.waitForURL(`${BASE}/events`);
     const closed = await page.locator("#mobile-menu").waitFor({ state: "detached", timeout: 5000 }).then(() => true, () => false);
