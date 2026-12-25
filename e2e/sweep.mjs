@@ -42,6 +42,15 @@ try {
     await ctx.close();
   }
 
+  // Build files of pages under a route group + dynamic segment load even when "(" ")" arrive as %28 %29
+  // (some proxies and in-app browsers encode them; without src/middleware.ts the page breaks after loading).
+  {
+    const html = await (await fetch(`${BASE}/events/${encodeURIComponent("ปฏิบัติธรรมวันหยุด-ตัวอย่าง")}`)).text();
+    const chunk = html.match(/\/_next\/static\/chunks\/app\/\(site\)\/events\/%5Bslug%5D\/page-[\w]+\.js/)?.[0];
+    const res = chunk && (await fetch(BASE + chunk.replace("(site)", "%28site%29")));
+    ok("route-group build files load with encoded brackets", res?.status === 200, chunk ? `status ${res.status}` : "chunk not found in page");
+  }
+
   // Phone menu opens as a full sheet and every link is reachable.
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
