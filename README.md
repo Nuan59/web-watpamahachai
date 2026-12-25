@@ -78,3 +78,11 @@ npm run e2e                   # เดินทดสอบด้วยเบร
 - ลงทะเบียนพร้อมกันหลายคน: นับที่ว่างในทรานแซกชันเดียวกับที่บันทึก จึงไม่เกินจำนวนรับ (`src/lib/events.test.ts`)
 - ดู `STATUS.md` สำหรับสิ่งที่ทำเสร็จ วิธีตรวจ และข้อมูลที่ทางวัดต้องยืนยัน
 - เว็บเดิมแบบไฟล์เดียว (`index.html` + `admin.html` ต่อ Google Sheets) ยังอยู่ในประวัติ git ก่อน commit นี้
+
+## Railway
+
+ตั้งค่าบริการ (service) ให้ดึงจาก branch ที่มีโค้ดนี้ แล้วใช้:
+
+- Volume ต่อที่ `/data`
+- ตัวแปร: `DATABASE_URL=file:/data/wat.db`, `UPLOAD_DIR=/data/uploads`, `SESSION_SECRET=<สุ่ม ๓๒ ตัวขึ้นไป>`, `SITE_URL=https://<โดเมน>`
+- Start command: `npm run start:prod` (อัปเดตฐานข้อมูล, ใส่ข้อมูลตั้งต้นเฉพาะครั้งแรก, แล้วเปิดเว็บบน `$PORT`)
