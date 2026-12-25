@@ -7,7 +7,7 @@ import { ConfirmSubmit, Submit } from "@/components/form";
 import { Field, Flash, Head, Panel, Pill, type SP } from "../_ui";
 import Link from "next/link";
 import { TrackFields } from "./track-fields";
-import { addQuote, deleteQuote, deleteTrack, saveSeries, saveTrack } from "./actions";
+import { addQuote, deleteQuote, deleteTrack, importFromOldSite, saveSeries, saveTrack } from "./actions";
 
 export const metadata = { title: "เสียงธรรมและโอวาท" };
 
@@ -39,6 +39,12 @@ export default async function DhammaAdmin({ searchParams }: { searchParams: SP }
                   </li>
                 ))}
               </ul>
+            )}
+            {can(u, "dhamma", "create") && (
+              <form action={importFromOldSite} className="mb-4 rounded-md border border-brown/30 bg-brown-tint p-3">
+                <p className="text-sm text-brown-dark">ดึงเสียงธรรม ๒๐๒ ตอนจาก ๗ ชุดของเว็บเดิม (watpamahachai.org) มาแสดงที่นี่ ไฟล์เสียงยังเก็บอยู่ที่เว็บเดิม กดซ้ำได้ จะเพิ่มเฉพาะตอนที่ยังไม่มี</p>
+                <Submit className="btn btn-primary mt-2" pendingText="กำลังนำเข้า… (ประมาณ ๑ นาที)">นำเข้าเสียงธรรมจากเว็บเดิม</Submit>
+              </form>
             )}
             {can(u, "dhamma", "create") && (
               <form action={saveSeries} className="flex flex-wrap items-end gap-3">

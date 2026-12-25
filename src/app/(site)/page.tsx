@@ -55,8 +55,9 @@ export default async function Home() {
             <LotusDivider className="mt-4 lg:justify-start" />
             <blockquote className="mt-6 font-display text-lg text-muted">“{q.text}”<footer className="mt-1 font-sans text-sm text-grey">— {q.author || "โอวาทธรรม"}</footer></blockquote>
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/practice" className="btn btn-primary">แนวทางปฏิบัติธรรม</Link>
-              <Link href="/events" className="btn">ดูกิจกรรมที่จะมาถึง</Link>
+              <Link href="/dhamma" className="btn btn-primary min-h-14 px-6 text-lg">🎧 ฟังเสียงธรรม</Link>
+              <a href={`tel:${s.phone.replace(/\D/g, "")}`} className="btn min-h-14 px-6 text-lg">📞 โทรหาวัด</a>
+              <Link href="/events" className="btn min-h-14 px-6 text-lg">🗓️ กิจกรรม</Link>
             </div>
           </div>
           <div className="space-y-4">
@@ -100,9 +101,9 @@ export default async function Home() {
       {series.length > 0 && (
         <section className="pattern-soft border-y border-line bg-cream">
           <div className="wrap py-16">
-            <SectionHead eyebrow="เสียงธรรม" title="ฟังและดาวน์โหลดเสียงธรรม">{series.map((x) => x.title).slice(0, 6).join(" · ")}</SectionHead>
+            <SectionHead eyebrow="เสียงธรรม" title="ฟังและดาวน์โหลดเสียงธรรม">{series.length} ชุด ฟังออนไลน์และดาวน์โหลดได้</SectionHead>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {series.slice(0, 6).map((x) => (
+              {series.map((x) => (
                 <Link key={x.id} href={`/dhamma/${x.slug}`} className="card frame group flex items-center gap-4 p-4 transition hover:border-brown">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-brown-tint">
                     {x.coverKey ? <Image src={fileUrl(x.coverKey)!} alt="" fill sizes="64px" className="object-cover" /> : <span className="grid h-full place-items-center text-2xl" aria-hidden>🎧</span>}

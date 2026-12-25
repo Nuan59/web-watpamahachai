@@ -87,7 +87,7 @@ export default async function SeriesAdmin({ params, searchParams }: { params: Pr
                   <input name="zip" type="file" accept=".zip,application/zip" className="block w-full text-sm" />
                 </Field>
                 {x.zipKey && <Check name="removeZip" label="ลบไฟล์ ZIP" />}
-                <Field label="หรือ ลิงก์ไฟล์รวมทั้งชุด" hint="เช่น ลิงก์ Google Drive ขึ้นต้นด้วย https://"><input name="zipUrl" defaultValue={x.zipUrl} className="input" /></Field>
+                <Field label="หรือ ลิงก์ไฟล์รวมทั้งชุด" hint="ขึ้นต้นด้วย https:// ถ้าแบ่งเป็นหลายไฟล์ ใส่บรรทัดละหนึ่งลิงก์"><textarea name="zipUrl" rows={2} defaultValue={x.zipUrl} className="input" /></Field>
                 <Field label="ลำดับในเมนู"><input name="sort" type="number" defaultValue={x.sort} className="input" /></Field>
                 <Field label="ลิงก์"><input name="slug" defaultValue={x.slug} className="input" /></Field>
                 <Check name="published" label="แสดงบนเว็บไซต์" defaultChecked={x.published} />

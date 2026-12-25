@@ -37,7 +37,7 @@ export default async function Dhamma() {
                   <div className="min-w-0">
                     <h3 className="text-lg group-hover:text-brown">{x.title}</h3>
                     {x.speaker && <p className="text-sm text-grey">{x.speaker}</p>}
-                    <p className="text-sm text-muted">{x._count.tracks} ตอน{(x.zipKey || x.zipUrl) && " · ดาวน์โหลดทั้งชุดได้"}</p>
+                    <p className="text-sm text-muted">{x._count.tracks} ตอน{(x.zipKey || x.zipUrl) ? " · ดาวน์โหลดทั้งชุดได้" : ""}</p>
                   </div>
                 </Link>
               ))}

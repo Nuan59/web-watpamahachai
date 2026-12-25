@@ -188,7 +188,7 @@ try {
       ok("series upload names talks from file names, in order", (await admin.locator("ol > li p.font-medium").allTextContents()).join("|").replace(/\s+/g, " ").includes("1. ตอนที่ 01 กายทุจริต|2. ตอนที่ 02 วจีทุจริต"));
       await admin.goto(admin.url().split("?")[0]); // drop the upload's ?ok= so the next wait sees the new save
       await admin.check('input[name="published"]');
-      await Promise.all([admin.waitForURL(/ok=/), admin.click('form:has(input[name="zipUrl"]) button:has-text("บันทึก")')]);
+      await Promise.all([admin.waitForURL(/ok=/), admin.click('form:has([name="zipUrl"]) button:has-text("บันทึก")')]);
       const sslug = await admin.inputValue('input[name="slug"]');
       await visitor.goto(`${BASE}/dhamma/${encodeURIComponent(sslug)}`);
       ok("published series page lists its talks", (await visitor.locator("text=ตอนที่ 01 กายทุจริต").count()) >= 1);

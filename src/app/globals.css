@@ -17,8 +17,8 @@
   --color-brown-dark: #5e3a1a;
   --color-brown-tint: #f3e9dd;
   --color-ink: #2f2f2f;
-  --color-muted: #5a534d;
-  --color-grey: #6e6f73;
+  --color-muted: #463f3a;
+  --color-grey: #56575b;
   --color-paper: #fbf8f3;
   --color-cream: #f4ede3;
   --color-line: #e0d3c2;
@@ -31,8 +31,11 @@
   --font-display: "Taviraj", "Sarabun", serif;
 }
 
-html { color-scheme: light; scroll-behavior: smooth; }
-body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.7; }
+/* Bigger text for older readers: 18px base, and the ก / ก+ / ก++ buttons scale everything (rem). */
+html { color-scheme: light; scroll-behavior: smooth; font-size: 112.5%; }
+html[data-text="l"] { font-size: 125%; }
+html[data-text="xl"] { font-size: 137.5%; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.75; }
 /* Thai needs room above and below for vowels and tone marks. */
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.35; font-weight: 600; color: var(--color-brown-dark); }
 h4 { font-weight: 600; line-height: 1.4; }

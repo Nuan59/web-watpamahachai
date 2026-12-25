@@ -24,7 +24,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
           <Link
             href={i.href}
             aria-current={isActive(path, i.href) ? "page" : undefined}
-            className="flex min-h-11 items-center rounded-md px-3 text-[15px] text-muted hover:text-brown-dark aria-[current=page]:font-semibold aria-[current=page]:text-brown"
+            className="flex min-h-11 items-center rounded-md px-2.5 text-[0.95rem] text-ink hover:text-brown-dark aria-[current=page]:font-semibold aria-[current=page]:text-brown"
           >
             {i.label}
             {i.children && <span aria-hidden className="ml-1 text-xs">▾</span>}
@@ -60,12 +60,12 @@ export function MobileNav({ items, footer }: { items: NavItem[]; footer: React.R
   }, [open]);
   return (
     <>
-      <button type="button" className="btn btn-sm lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>เมนู</button>
+      <button type="button" className="btn lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}><span aria-hidden className="text-xl leading-none">☰</span> เมนู</button>
       {mounted && open && createPortal(
         <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="เมนู" className="fixed inset-0 z-50 flex flex-col bg-paper">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <span className="font-display text-lg font-semibold text-brown-dark">วัดป่ามหาไชย</span>
-            <button type="button" className="btn btn-sm" onClick={() => setOpen(false)}>ปิด</button>
+            <button type="button" className="btn" onClick={() => setOpen(false)}>✕ ปิดเมนู</button>
           </div>
           <nav className="flex-1 overflow-y-auto px-4 py-2">
             <ul>

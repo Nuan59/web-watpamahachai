@@ -4,6 +4,7 @@ import { requirePerm } from "@/lib/auth";
 import { logActivity } from "@/lib/activity";
 import { removeUpload, saveUpload, UploadError } from "@/lib/storage";
 import { audioSrc, slugify } from "@/lib/text";
+import { importOldAudio, zipLinks } from "@/lib/old-audio";
 import { bool, done, file, int, str } from "../_ui";
 
 /** Forms inside a series page send back=/admin/dhamma/<id>. */
@@ -74,8 +75,9 @@ export async function saveSeries(f: FormData) {
     if (zip) { zipKey = await saveUpload(zip, "public/audio-zip", "doc"); await removeUpload(old?.zipKey); }
   } catch (e) { done(to, { error: e instanceof UploadError ? e.message : "อัปโหลดไฟล์ไม่สำเร็จ" }); }
   if (bool(f, "removeZip")) { await removeUpload(zipKey); zipKey = null; }
-  const zipUrl = str(f, "zipUrl");
-  if (zipUrl && !/^https:\/\//.test(zipUrl)) done(to, { error: "ลิงก์ไฟล์รวมทั้งชุดต้องขึ้นต้นด้วย https://" });
+  const zipRaw = String(f.get("zipUrl") ?? "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  if (zipRaw.some((x) => !/^https:\/\//.test(x))) done(to, { error: "ลิงก์ไฟล์รวมทั้งชุดต้องขึ้นต้นด้วย https:// (บรรทัดละหนึ่งลิงก์)" });
+  const zipUrl = zipLinks(zipRaw.join("\n")).join("\n");
   const data = { title, slug, speaker: str(f, "speaker"), summary: str(f, "summary"), coverKey, zipKey, zipUrl, sort: int(f, "sort"), published: id ? bool(f, "published") : true };
   const x = id ? await prisma.audioSeries.update({ where: { id }, data }) : await prisma.audioSeries.create({ data });
   await logActivity(u.id, id ? "update" : "create", "audioSeries", x.id, x.title);
@@ -117,4 +119,16 @@ export async function deleteSeries(f: FormData) {
   await Promise.all([removeUpload(s.coverKey), removeUpload(s.zipKey)]);
   await logActivity(u.id, "delete", "audioSeries", s.id, `${s.title}${withTracks ? ` และ ${s.tracks.length} ไฟล์` : ""}`);
   done("/admin/dhamma", { ok: withTracks ? "ลบชุดและไฟล์เสียงแล้ว" : "ลบชุดแล้ว ไฟล์เสียงย้ายไปอยู่ใน “เสียงธรรมอื่น ๆ”" });
+}
+
+/** Brings the talks of the old website's seven audio pages in (links to the old site's MP3s). */
+export async function importFromOldSite() {
+  const u = await requirePerm("dhamma", "create");
+  const r = await importOldAudio();
+  const added = r.reduce((n, x) => n + x.added, 0);
+  const bad = r.filter((x) => x.error);
+  await logActivity(u.id, "create", "audio", null, `นำเข้าจากเว็บเดิม ${added} ตอน`);
+  done("/admin/dhamma", bad.length
+    ? { error: `นำเข้า ${added} ตอน แต่เปิดหน้าเดิมไม่ได้ ${bad.length} ชุด (${bad.map((x) => `${x.series}: ${x.error}`).join(" · ")}) ลองกดอีกครั้ง` }
+    : { ok: added ? `นำเข้าเสียงธรรม ${added} ตอน จาก ${r.length} ชุดแล้ว และเปิดแสดงบนเว็บแล้ว` : "เสียงธรรมจากเว็บเดิมอยู่ครบแล้ว ไม่มีตอนใหม่" });
 }

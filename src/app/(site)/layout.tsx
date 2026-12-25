@@ -7,6 +7,7 @@ import { siteNav } from "@/lib/nav";
 import { navData } from "@/lib/site-data";
 import { DesktopNav, MobileNav } from "@/components/site-nav";
 import { FacebookIcon, YoutubeIcon } from "@/components/icons";
+import { TextSize, textSizeScript } from "@/components/text-size";
 
 // Content changes from the back office show up on the next page load.
 export const dynamic = "force-dynamic";
@@ -25,12 +26,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const nav = siteNav(data);
   const tel = s.phone.replace(/\D/g, "");
   return (
-    <html lang="th">
+    <html lang="th" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: textSizeScript }} /></head>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="skip-link">ข้ามไปที่เนื้อหา</a>
         <div className="bg-brown-dark text-white/90">
-          <div className="wrap flex min-h-9 items-center justify-between gap-3 text-xs sm:text-sm">
-            <p className="truncate">{s.tagline}</p>
+          <div className="wrap flex min-h-11 items-center justify-between gap-3 text-xs sm:text-sm">
+            <p className="hidden truncate md:block">{s.tagline}</p>
+            <TextSize />
             <div className="flex shrink-0 items-center gap-1">
               <a href={`tel:${tel}`} className="hidden px-2 py-1 hover:text-white sm:inline">โทร {s.phone}</a>
               <a href={s.facebook} target="_blank" rel="noopener" aria-label="Facebook ของวัด" className="grid h-8 w-8 place-items-center rounded hover:bg-white/10"><FacebookIcon /></a>

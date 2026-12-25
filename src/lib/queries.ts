@@ -9,7 +9,7 @@ import type { Track } from "@/components/audio-player";
 export async function playlist(opts: { seriesId?: string | null; inSeriesOrder?: boolean } = {}): Promise<Track[]> {
   const rows = await prisma.audioTrack.findMany({
     where: opts.seriesId !== undefined ? { seriesId: opts.seriesId } : { OR: [{ seriesId: null }, { series: { published: true } }] },
-    orderBy: opts.inSeriesOrder ? [{ sort: "asc" }, { createdAt: "asc" }] : [{ featured: "desc" }, { sort: "asc" }, { createdAt: "desc" }],
+    orderBy: opts.inSeriesOrder ? [{ sort: "asc" }, { createdAt: "asc" }] : [{ featured: "desc" }, { series: { sort: "asc" } }, { seriesId: "asc" }, { sort: "asc" }, { createdAt: "asc" }],
   });
   return rows.flatMap((r) => {
     const src = audioSrc(r);
