@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 import { fileUrl } from "@/lib/storage";
 import { InfoCard, PageHead, SubHead } from "@/components/site-ui";
+import { Corners } from "@/components/ornaments";
 
 export const metadata = { title: "ประวัติวัด", description: "ประวัติวัดป่ามหาไชย เจ้าอาวาส ปณิธาน และเส้นทางของวัด" };
 
@@ -49,7 +50,7 @@ export default async function About() {
           ))}
         </ol>
 
-        <div className="mt-10 rounded-lg border-l-4 border-brown bg-white p-6">
+        <div className="frame relative mt-10 rounded-lg bg-white px-8 py-8 text-center"><Corners />
           <p className="font-display text-xl text-brown-dark">“{s.motto}”</p>
           <p className="mt-1 text-sm text-grey">— {s.mottoBy}</p>
           <p className="mt-4 text-muted"><b className="text-ink">ศึกษาธรรม</b> คือรู้ให้ถูก <b className="text-ink">นำปฏิบัติ</b> คือทำให้จริง <b className="text-ink">พัฒนาจิต</b> คือฝึกใจให้มีสติและสงบ <b className="text-ink">คิดค้นทางพ้นทุกข์</b> คือใช้ปัญญาพิจารณาจนเห็นทางออกจากทุกข์ด้วยตนเอง</p>

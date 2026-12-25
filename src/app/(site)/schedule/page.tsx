@@ -18,7 +18,7 @@ export default async function Schedule() {
         {cats.length === 0 && <div className="mt-8"><Empty>ทางวัดกำลังปรับปรุงตารางกิจวัตร</Empty></div>}
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {cats.map((c) => (
-            <section key={c} className="card p-5">
+            <section key={c} className="card frame p-5">
               <h2 className="mb-2 text-xl">{c}</h2>
               <ul>
                 {items.filter((i) => i.category === c).map((i) => (
@@ -39,7 +39,7 @@ export default async function Schedule() {
         <SubHead>วันสำคัญทางพระพุทธศาสนา</SubHead>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {HOLY_DAYS.map((h) => (
-            <div key={h.name} className="rounded-lg border border-line border-l-4 border-l-brown bg-white p-5">
+            <div key={h.name} className="frame relative rounded-lg border border-line bg-white p-5 pl-6"><span aria-hidden className="absolute inset-y-3 left-0 w-1 rounded-r bg-brown" />
               <p className="font-semibold">{h.name}</p>
               <p className="text-xs text-brown">{h.lunar}</p>
               <p className="mt-1 text-sm text-muted">{h.desc}</p>

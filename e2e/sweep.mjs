@@ -152,6 +152,7 @@ try {
     ok("new slide appears on the home page", (await visitor.locator('[aria-roledescription="slide"]').count()) === before + 1 && (await visitor.locator('text=ภาพทดสอบหน้าแรก').count()) === 1);
     await visitor.click('button[aria-label="ไปที่ภาพที่ 2"]');
     ok("slideshow dots move to the chosen photo", (await visitor.locator('[aria-roledescription="slide"][aria-hidden="false"]').getAttribute("aria-label")) === `ภาพที่ 2 จาก ${before + 1}`);
+    await admin.goto(`${BASE}/admin/home`); // drop ?ok= so the wait below sees this save
     const card = admin.locator("form", { has: admin.locator('input[value="ภาพทดสอบหน้าแรก"]') });
     await card.locator('input[name="active"]').uncheck();
     await Promise.all([admin.waitForURL(/ok=/), card.locator('button:has-text("บันทึก")').click()]);
@@ -185,6 +186,7 @@ try {
       await admin.waitForURL(/[?&](ok|error)=/);
       ok("series upload accepted", await admin.locator("text=เพิ่ม 2 ไฟล์แล้ว").waitFor().then(() => true, () => false));
       ok("series upload names talks from file names, in order", (await admin.locator("ol > li p.font-medium").allTextContents()).join("|").replace(/\s+/g, " ").includes("1. ตอนที่ 01 กายทุจริต|2. ตอนที่ 02 วจีทุจริต"));
+      await admin.goto(admin.url().split("?")[0]); // drop the upload's ?ok= so the next wait sees the new save
       await admin.check('input[name="published"]');
       await Promise.all([admin.waitForURL(/ok=/), admin.click('form:has(input[name="zipUrl"]) button:has-text("บันทึก")')]);
       const sslug = await admin.inputValue('input[name="slug"]');

@@ -76,3 +76,8 @@
 - [x] Volume `wat-data` ที่ `/data` เก็บฐานข้อมูล (`/data/wat.db`) และไฟล์อัปโหลด (`/data/uploads`) ไม่หายเมื่อ deploy ใหม่
 - [x] Start command `npm run start:prod` (`scripts/prod-start.mjs`): อัปเดตฐานข้อมูล ใส่ข้อมูลตั้งต้นเฉพาะครั้งแรก — ทดสอบในเครื่อง: รอบสองไม่ใส่ซ้ำ
 - [x] ลิงก์ https://web-watpamahachai-production.up.railway.app — ตรวจแล้ว: ทุกหน้าหลักตอบ 200, sitemap/robots ใช้โดเมนนี้, เข้าสู่ระบบหลังบ้านได้ (คุกกี้ secure ผ่าน HTTPS), หน้าแรกมีสไลด์ ๓ ภาพ
+
+## ลายเส้นตกแต่ง (ทำใหม่ 25 ธ.ค. 2569)
+- [x] ทำใหม่หลังงานเดิมหายเพราะ push ไม่ทัน: ดอกบัวกับลายม้วนใต้หัวข้อ, พื้นลายประจำยามจาง ๆ, ธรรมจักรลายเส้น (ปัดเศษพิกัดให้ server กับ browser ตรงกัน), ขอบลายกรวยเชิง, กรอบเส้นคู่ในการ์ด, ลายมุมกล่องคติธรรม (`src/components/ornaments.tsx`, `globals.css`)
+- [x] Railway start command เปลี่ยนเป็น `node scripts/prod-start.mjs` (เรียกตรง ไม่ผ่าน npm) เพื่อไม่ให้ log ขึ้น `npm error SIGTERM` ทุกครั้งที่ deploy ใหม่ปิดตัวเก่า
+- หลักฐาน: tsc/eslint ผ่าน, vitest 89/89, build ผ่าน, sweep 130/130

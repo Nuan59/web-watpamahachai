@@ -13,6 +13,7 @@ import { AudioPlayer } from "@/components/audio-player";
 import { HeroSlides } from "@/components/hero-slides";
 import { RadioPlayer } from "@/components/radio";
 import { Empty, EventCard, SectionHead } from "@/components/site-ui";
+import { Corners, DharmaWheel, LotusDivider } from "@/components/ornaments";
 
 const ICON: Record<string, string> = { ประวัติ: "📜", ปฏิบัติธรรม: "🪷", เสียงธรรม: "🎧", ห้องสมุด: "📚", กิจกรรม: "🗓️" };
 
@@ -44,12 +45,14 @@ export default async function Home() {
     <>
       <HeroSlides slides={slides} />
 
-      <section className="hero-bg border-b border-line">
+      <section className="hero-bg relative isolate overflow-hidden border-b border-line">
+        <DharmaWheel className="absolute -right-24 -top-24 -z-10 h-[26rem] w-[26rem] text-brown/[.08] sm:h-[34rem] sm:w-[34rem]" />
         <div className="wrap grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-[1.1fr_.9fr]">
           <div className="text-center lg:text-left">
             <Image src="/logo.webp" alt="ตราวัดป่ามหาไชย" width={slides.length ? 110 : 150} height={slides.length ? 110 : 150} priority={!slides.length} className="mx-auto mb-6 rounded-full bg-white shadow-[0_8px_30px_rgba(116,74,36,.15)] lg:mx-0" />
             <p className="eyebrow">{s.tagline}</p>
             <h1 className="mt-3 text-4xl leading-tight sm:text-5xl"><span className="whitespace-nowrap">ศึกษาธรรม</span> <span className="whitespace-nowrap text-brown">ปฏิบัติธรรม</span><br /><span className="whitespace-nowrap">เผยแพร่ธรรม</span></h1>
+            <LotusDivider className="mt-4 lg:justify-start" />
             <blockquote className="mt-6 font-display text-lg text-muted">“{q.text}”<footer className="mt-1 font-sans text-sm text-grey">— {q.author || "โอวาทธรรม"}</footer></blockquote>
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/practice" className="btn btn-primary">แนวทางปฏิบัติธรรม</Link>
@@ -67,8 +70,8 @@ export default async function Home() {
       </section>
 
       {s.almsText && (
-        <section className="bg-brown text-white">
-          <div className="wrap flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-4 text-center sm:text-lg">
+        <section className="band-kruay-light bg-brown text-white">
+          <div className="wrap flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-8 text-center sm:text-lg">
             <span aria-hidden>🥣</span><span className="font-display font-semibold">ออกรับบิณฑบาตโปรดญาติโยมทุกวัน</span><span className="text-white/90">{s.almsText}</span>
           </div>
         </section>
@@ -76,7 +79,7 @@ export default async function Home() {
 
       <section className="wrap py-16">
         <div className="grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg border border-line bg-cream">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg border border-line bg-cream outline-1 outline-offset-[6px] outline-brown/30">
             {abbotPhoto ? <Image src={abbotPhoto} alt={`${s.abbotTitle} (${s.abbotName})`} fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" /> : <Image src="/logo.webp" alt="" fill sizes="300px" className="object-contain p-14 opacity-50" />}
           </div>
           <div className="text-center lg:text-left">
@@ -84,7 +87,7 @@ export default async function Home() {
             <h2 className="mt-1 text-3xl">{s.abbotTitle}</h2>
             <p className="text-xl text-brown">({s.abbotName})</p>
             <p className="mt-1 text-muted">{s.abbotRole}</p>
-            <blockquote className="mt-6 rounded-lg border-l-4 border-brown bg-white p-5 text-left font-display text-xl text-brown-dark">“{s.motto}”</blockquote>
+            <blockquote className="frame relative mt-6 rounded-lg bg-white px-8 py-7 text-center font-display text-xl text-brown-dark"><Corners />“{s.motto}”</blockquote>
             <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/about" className="btn">ประวัติวัด</Link>
               {abbotPage && <Link href={`/p/${abbotPage.slug}`} className="btn">ประวัติเจ้าอาวาส</Link>}
@@ -95,12 +98,12 @@ export default async function Home() {
       </section>
 
       {series.length > 0 && (
-        <section className="border-y border-line bg-cream">
+        <section className="pattern-soft border-y border-line bg-cream">
           <div className="wrap py-16">
             <SectionHead eyebrow="เสียงธรรม" title="ฟังและดาวน์โหลดเสียงธรรม">{series.map((x) => x.title).slice(0, 6).join(" · ")}</SectionHead>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {series.slice(0, 6).map((x) => (
-                <Link key={x.id} href={`/dhamma/${x.slug}`} className="card group flex items-center gap-4 p-4 transition hover:border-brown">
+                <Link key={x.id} href={`/dhamma/${x.slug}`} className="card frame group flex items-center gap-4 p-4 transition hover:border-brown">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-brown-tint">
                     {x.coverKey ? <Image src={fileUrl(x.coverKey)!} alt="" fill sizes="64px" className="object-cover" /> : <span className="grid h-full place-items-center text-2xl" aria-hidden>🎧</span>}
                   </div>
@@ -118,7 +121,7 @@ export default async function Home() {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {tiles.map((t) => (
             <li key={t.href}>
-              <Link href={t.href} className="card flex h-full min-h-20 items-center gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brown">
+              <Link href={t.href} className="card frame flex h-full min-h-20 items-center gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brown">
                 <span aria-hidden className="text-2xl">{t.icon}</span><span className="font-medium leading-snug">{t.label}</span>
               </Link>
             </li>
@@ -126,7 +129,7 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section className="border-y border-line bg-cream">
+      <section className="pattern-soft border-y border-line bg-cream">
         <div className="wrap py-16">
           <SectionHead eyebrow="กำหนดการ" title="กิจกรรมที่จะมาถึง">ร่วมทำบุญ ฟังธรรม และปฏิบัติธรรมกับวัด</SectionHead>
           {events.length ? <div className="grid gap-4 md:grid-cols-2">{events.map((e) => <EventCard key={e.id} e={e} />)}</div> : <Empty>ยังไม่มีกำหนดการใหม่ ติดตามข่าวได้ที่เพจ Facebook ของวัด</Empty>}
@@ -152,7 +155,7 @@ export default async function Home() {
       )}
 
       {videos.length > 0 && (
-        <section className="border-y border-line bg-cream">
+        <section className="pattern-soft border-y border-line bg-cream">
           <div className="wrap py-16">
             <SectionHead eyebrow="วิดีโอ" title="วิดีโอธรรมะล่าสุด" />
             <ul className="grid gap-6 md:grid-cols-2">{videos.map((id) => <li key={id} className="video-box"><iframe src={youtubeEmbed(id)} title="วิดีโอธรรมะ" loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen /></li>)}</ul>
@@ -182,12 +185,12 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="border-t border-line bg-cream">
+      <section className="pattern-soft border-t border-line bg-cream">
         <div className="wrap py-16">
           <SectionHead eyebrow="ปฏิทินพุทธศาสนา" title="วันสำคัญที่วัดจัดกิจกรรม" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {HOLY_DAYS.map((h) => (
-              <div key={h.name} className="rounded-lg border border-line border-l-4 border-l-brown bg-white p-5">
+              <div key={h.name} className="frame relative rounded-lg border border-line bg-white p-5 pl-6"><span aria-hidden className="absolute inset-y-3 left-0 w-1 rounded-r bg-brown" />
                 <p className="font-semibold">{h.name}</p>
                 <p className="text-xs text-brown">{h.lunar}</p>
                 <p className="mt-1 text-sm text-muted">{h.desc}</p>

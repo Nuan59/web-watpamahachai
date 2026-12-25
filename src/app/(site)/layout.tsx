@@ -38,7 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </div>
           </div>
         </div>
-        <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur-sm">
+        <header className="sticky top-0 z-30 border-b-[3px] border-double border-brown/40 bg-paper/95 backdrop-blur-sm">
           <div className="wrap flex items-center gap-4 py-2">
             <Link href="/" className="flex items-center gap-2.5">
               <Image src="/logo.webp" alt="" width={44} height={44} className="rounded-full bg-white" priority />
@@ -53,7 +53,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
-        <footer className="mt-20 border-t-4 border-brown bg-cream">
+        <footer className="band-kruay pattern-soft mt-24 border-t-4 border-double border-brown bg-cream">
           <div className="wrap grid gap-10 py-12 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               <div className="flex items-center gap-3">
