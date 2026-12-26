@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { siteNav } from "@/lib/nav";
 import { navData } from "@/lib/site-data";
 import { DesktopNav, MobileNav } from "@/components/site-nav";
-import { HeaderFit } from "@/components/header-fit";
+import { HeaderFit, headerFitScript } from "@/components/header-fit";
 import { FacebookIcon, YoutubeIcon } from "@/components/icons";
 import { TextSize, textSizeScript } from "@/components/text-size";
 
@@ -56,6 +56,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </div>
           </HeaderFit>
         </header>
+        <script dangerouslySetInnerHTML={{ __html: headerFitScript }} />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         <footer className="band-kruay pattern-soft mt-24 border-t-4 border-double border-brown bg-cream">
           <div className="wrap grid gap-10 py-12 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
