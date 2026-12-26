@@ -24,7 +24,7 @@ export default async function Schedule() {
                 {items.filter((i) => i.category === c).map((i) => (
                   <li key={i.id} className="flex gap-4 border-b border-cream py-3 last:border-0">
                     <span className="w-24 shrink-0 font-semibold text-brown num">{i.time}</span>
-                    <span className="text-muted">{i.title}</span>
+                    <span className="min-w-0 text-muted">{i.title}</span>
                   </li>
                 ))}
               </ul>

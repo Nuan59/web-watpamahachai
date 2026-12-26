@@ -51,7 +51,7 @@ export default async function Home() {
           <div className="text-center lg:text-left">
             <Image src="/logo.webp" alt="ตราวัดป่ามหาไชย" width={slides.length ? 110 : 150} height={slides.length ? 110 : 150} priority={!slides.length} className="mx-auto mb-6 rounded-full bg-white shadow-[0_8px_30px_rgba(116,74,36,.15)] lg:mx-0" />
             <p className="eyebrow">{s.tagline}</p>
-            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl"><span className="whitespace-nowrap">ศึกษาธรรม</span> <span className="whitespace-nowrap text-brown">ปฏิบัติธรรม</span><br /><span className="whitespace-nowrap">เผยแพร่ธรรม</span></h1>
+            <h1 className="mt-3 text-[2rem] leading-tight sm:text-5xl"><span className="sm:whitespace-nowrap">ศึกษาธรรม</span> <span className="text-brown sm:whitespace-nowrap">ปฏิบัติธรรม</span><br /><span className="sm:whitespace-nowrap">เผยแพร่ธรรม</span></h1>
             <LotusDivider className="mt-4 lg:justify-start" />
             <blockquote className="mt-6 font-display text-lg text-muted">“{q.text}”<footer className="mt-1 font-sans text-sm text-grey">— {q.author || "โอวาทธรรม"}</footer></blockquote>
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
@@ -119,11 +119,11 @@ export default async function Home() {
 
       <section className="wrap py-16">
         <SectionHead eyebrow="วัดป่ามหาไชย" title="เมนูลัด" />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-3">
           {tiles.map((t) => (
             <li key={t.href}>
               <Link href={t.href} className="card frame flex h-full min-h-20 items-center gap-3 p-4 transition hover:-translate-y-0.5 hover:border-brown">
-                <span aria-hidden className="text-2xl">{t.icon}</span><span className="font-medium leading-snug">{t.label}</span>
+                <span aria-hidden className="text-2xl">{t.icon}</span><span className="min-w-0 break-words font-medium leading-snug">{t.label}</span>
               </Link>
             </li>
           ))}

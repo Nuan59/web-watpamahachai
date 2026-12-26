@@ -19,7 +19,7 @@ const isActive = (path: string, href: string) => (href === "/" ? path === "/" : 
 export function DesktopNav({ items }: { items: NavItem[] }) {
   const path = usePathname();
   return (
-    <ul className="hidden items-center gap-1 lg:flex">
+    <ul className="nav-desktop items-center gap-1 whitespace-nowrap">
       {items.map((i) => (
         <li key={i.href} className="group relative">
           <Link
@@ -75,7 +75,7 @@ export function MobileNav({ items, phone, facebook, address, textSize }: { items
   const tel = phone.replace(/\D/g, "");
   return (
     <>
-      <button type="button" className="btn gap-2 lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+      <button type="button" className="btn gap-2" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
         <span aria-hidden className="flex w-5 flex-col gap-1"><span className="h-0.5 rounded bg-current" /><span className="h-0.5 rounded bg-current" /><span className="h-0.5 rounded bg-current" /></span>
         เมนู
       </button>

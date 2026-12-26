@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { siteNav } from "@/lib/nav";
 import { navData } from "@/lib/site-data";
 import { DesktopNav, MobileNav } from "@/components/site-nav";
+import { HeaderFit } from "@/components/header-fit";
 import { FacebookIcon, YoutubeIcon } from "@/components/icons";
 import { TextSize, textSizeScript } from "@/components/text-size";
 
@@ -31,7 +32,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="skip-link">ข้ามไปที่เนื้อหา</a>
         <div className="bg-brown-dark text-white/90">
-          <div className="wrap flex min-h-11 items-center justify-between gap-3 text-xs sm:text-sm">
+          <div className="wrap flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1 text-xs sm:text-sm">
             <p className="hidden truncate md:block">{s.tagline}</p>
             <TextSize />
             <div className="flex shrink-0 items-center gap-1">
@@ -42,7 +43,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           </div>
         </div>
         <header className="sticky top-0 z-30 border-b-[3px] border-double border-brown/40 bg-paper/95 backdrop-blur-sm">
-          <div className="wrap flex items-center gap-4 py-2">
+          <HeaderFit className="wrap flex items-center gap-4 py-2">
             <Link href="/" className="flex items-center gap-2.5">
               <Image src="/logo.webp" alt="" width={44} height={44} className="rounded-full bg-white" priority />
               <span className="font-display text-lg font-semibold leading-tight text-brown-dark">{s.templeName}</span>
@@ -50,10 +51,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <nav aria-label="เมนูหลัก" className="ml-auto">
               <DesktopNav items={nav} />
             </nav>
-            <div className="ml-auto lg:hidden">
+            <div className="nav-mobile-btn ml-auto">
               <MobileNav items={nav} phone={s.phone} facebook={s.facebook} address={s.address} textSize={<TextSize tone="light" />} />
             </div>
-          </div>
+          </HeaderFit>
         </header>
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         <footer className="band-kruay pattern-soft mt-24 border-t-4 border-double border-brown bg-cream">
